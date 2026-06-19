@@ -1,0 +1,672 @@
+
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis XV Años · Natasha</title>
+
+<!--
+  ============================================================
+  CÓMO PERSONALIZAR ESTA INVITACIÓN (léeme primero)
+  ============================================================
+  1. NÚMERO DE WHATSAPP
+     Busca la línea que dice  const WHATSAPP_NUMBER = "..."
+     en la sección <script> al final del archivo, y cámbiala
+     por el número que recibirá las confirmaciones, con código
+     de país y sin espacios ni signos. Ej: "593987654321"
+
+  2. FOTOS
+     Crea una carpeta llamada "img" junto a este archivo y
+     sube tus fotos con estos nombres exactos:
+       portada.jpg   -> foto grande de fondo del inicio
+       foto1.jpg ... foto6.jpg -> galería
+     Si no subes alguna, se muestra un marco decorativo vacío,
+     la página no se rompe.
+
+  3. CANCIÓN
+     Crea una carpeta llamada "music" junto a este archivo y
+     sube tu canción con el nombre: cancion.mp3
+     Por las reglas de los navegadores, la música NO puede
+     reproducirse sola: el invitado debe tocar el botón con
+     el ícono de nota musical (abajo a la derecha) una vez.
+
+  4. PUBLICAR GRATIS EN GITHUB PAGES
+     a) Crea un repositorio nuevo en GitHub (puede ser público).
+     b) Sube este archivo (index.html) y las carpetas img/ y
+        music/ con tu contenido.
+     c) Ve a Settings -> Pages -> Branch: main /(root) -> Save.
+     d) En un par de minutos tu invitación estará publicada en
+        una dirección como https://tuusuario.github.io/turepo/
+
+  Sobre el botón de WhatsApp: por seguridad, ningún sitio web
+  puede enviar mensajes de WhatsApp de forma 100% automática sin
+  que la persona presione "enviar". Lo que hace esta página es
+  preparar el mensaje completo y abrir WhatsApp ya escrito: al
+  invitado solo le falta tocar enviar. Es lo más automático que
+  WhatsApp permite.
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+<style>
+  :root{
+    --blush:#fbe6ee;
+    --blush-deep:#f4c9dc;
+    --rose:#dd6f96;
+    --rose-deep:#b6486c;
+    --gold:#c79a3f;
+    --gold-light:#e8caa0;
+    --plum:#4a1942;
+    --plum-soft:#7a3a63;
+    --cream:#fffaf4;
+    --shadow: 0 10px 30px rgba(74,25,66,0.15);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Cormorant Garamond', serif;
+    background:var(--blush);
+    color:var(--plum);
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  .script{font-family:'Parisienne', cursive;}
+  .label{font-family:'Montserrat', sans-serif; letter-spacing:0.18em; text-transform:uppercase; font-size:0.72rem; font-weight:600;}
+
+  a{color:inherit;}
+
+  /* ---------- ornamental divider ---------- */
+  .divider{display:flex; align-items:center; justify-content:center; gap:14px; margin:28px auto; width:min(320px, 80%);}
+  .divider svg{flex-shrink:0;}
+  .divider .line{flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent);}
+
+  /* ---------- corner flourish ---------- */
+  .frame{position:relative;}
+  .corner{position:absolute; width:34px; height:34px; opacity:0.85; pointer-events:none;}
+  .corner svg{width:100%; height:100%;}
+  .corner.tl{top:10px; left:10px;}
+  .corner.tr{top:10px; right:10px; transform:scaleX(-1);}
+  .corner.bl{bottom:10px; left:10px; transform:scaleY(-1);}
+  .corner.br{bottom:10px; right:10px; transform:scale(-1,-1);}
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 20px;
+    background:
+      linear-gradient(180deg, rgba(74,19,53,0.55) 0%, rgba(74,19,53,0.25) 35%, rgba(251,230,238,0.92) 92%),
+      url('img/portada.jpg') center 20%/cover no-repeat,
+      radial-gradient(circle at 50% 20%, var(--blush-deep), var(--blush) 70%);
+    overflow:hidden;
+  }
+
+  .petal{
+    position:absolute;
+    top:-5%;
+    width:10px; height:14px;
+    background:var(--rose);
+    border-radius:60% 0;
+    opacity:0.55;
+    animation:fall linear infinite;
+  }
+  @keyframes fall{
+    to{ transform: translateY(115vh) rotate(380deg); }
+  }
+
+  .hero-eyebrow{color:var(--cream); font-size:0.78rem; letter-spacing:0.3em; margin-bottom:18px; text-shadow:0 1px 6px rgba(0,0,0,0.35);}
+  .hero h1{
+    font-family:'Parisienne', cursive;
+    font-size:clamp(3.4rem, 14vw, 6.2rem);
+    color:#fff;
+    text-shadow:0 4px 18px rgba(74,19,53,0.45);
+    line-height:1;
+  }
+  .hero .xv{
+    margin-top:10px;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:clamp(1.1rem, 3.4vw, 1.5rem);
+    color:#fff7ec;
+    letter-spacing:0.05em;
+    text-shadow:0 2px 10px rgba(74,19,53,0.4);
+  }
+  .date-pill{
+    margin-top:34px;
+    background:rgba(255,250,244,0.92);
+    border:1px solid var(--gold-light);
+    color:var(--plum);
+    padding:10px 26px;
+    border-radius:40px;
+    font-family:'Montserrat',sans-serif;
+    font-weight:600;
+    font-size:0.85rem;
+    letter-spacing:0.08em;
+    box-shadow:var(--shadow);
+  }
+  .scroll-cue{
+    position:absolute; bottom:22px; left:50%; transform:translateX(-50%);
+    color:#fff; font-size:1.5rem;
+    animation:bob 2.2s ease-in-out infinite;
+    opacity:0.85;
+  }
+  @keyframes bob{ 0%,100%{transform:translate(-50%,0);} 50%{transform:translate(-50%,8px);} }
+
+  /* ============ SECTION generic ============ */
+  section{ padding:80px 20px; position:relative; }
+  .container{ max-width:640px; margin:0 auto; }
+
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  /* ============ QUOTE ============ */
+  .quote-section{ text-align:center; background:var(--blush); }
+  .quote-section p{
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.25rem, 4vw, 1.7rem);
+    color:var(--plum-soft);
+    line-height:1.55;
+  }
+
+  /* ============ INVITATION ============ */
+  .invite-section{ background:var(--cream); text-align:center; }
+  .invite-section .parents{
+    font-family:'Parisienne', cursive;
+    font-size:clamp(1.8rem, 5.4vw, 2.4rem);
+    color:var(--rose-deep);
+    line-height:1.5;
+  }
+  .invite-section .amp{ color:var(--gold); font-size:1.3rem; margin:0 6px;}
+  .invite-section .formal{
+    margin-top:26px;
+    font-size:1.15rem;
+    color:var(--plum);
+    line-height:1.7;
+  }
+  .invite-section .honoree{
+    margin-top:18px;
+    font-family:'Parisienne', cursive;
+    font-size:clamp(2.1rem, 6vw, 2.8rem);
+    color:var(--plum);
+  }
+
+  /* ============ DETAILS ============ */
+  .details-section{ background:var(--blush); }
+  .countdown{
+    display:flex; justify-content:center; gap:14px; flex-wrap:wrap;
+    margin-bottom:46px;
+  }
+  .countdown div{
+    background:var(--cream);
+    border:1px solid var(--gold-light);
+    border-radius:14px;
+    padding:14px 16px;
+    min-width:72px;
+    text-align:center;
+    box-shadow:var(--shadow);
+  }
+  .countdown .num{ font-family:'Cormorant Garamond', serif; font-weight:600; font-size:1.8rem; color:var(--rose-deep); display:block; }
+  .countdown .unit{ font-family:'Montserrat',sans-serif; font-size:0.62rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--plum-soft); }
+
+  .cards{ display:grid; gap:18px; }
+  .card{
+    background:var(--cream);
+    border-radius:18px;
+    padding:26px 24px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(199,154,63,0.25);
+    display:flex; gap:18px; align-items:flex-start;
+  }
+  .card .icon{ flex-shrink:0; width:42px; height:42px; color:var(--rose-deep); }
+  .card h3{ font-family:'Montserrat',sans-serif; font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+  .card p{ font-size:1.15rem; color:var(--plum); line-height:1.5; }
+  .card .btn-link{
+    display:inline-block; margin-top:10px; font-family:'Montserrat',sans-serif; font-size:0.78rem; font-weight:600;
+    letter-spacing:0.06em; color:var(--rose-deep); border-bottom:1px solid var(--rose-deep); padding-bottom:2px;
+  }
+
+  /* ============ GALLERY ============ */
+  .gallery-section{ background:var(--cream); text-align:center; }
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:34px;
+  }
+  @media(min-width:520px){ .gallery-grid{ grid-template-columns:repeat(3,1fr); } }
+  .upload-row{
+    margin-top:26px; display:flex; flex-direction:column; align-items:center; gap:12px;
+  }
+  .upload-btn{
+    padding:14px 22px; border-radius:14px; border:none; background:linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+    color:#fff; font-family:'Montserrat',sans-serif; font-weight:700; cursor:pointer; box-shadow:0 10px 22px rgba(182,72,108,0.25);
+  }
+  .preview-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:20px;
+  }
+  @media(min-width:520px){ .preview-grid{ grid-template-columns:repeat(3,1fr); } }
+  .photo-frame img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .photo-frame .placeholder{ color:var(--gold); width:34px; height:34px; opacity:0.65; }
+  .uploaded-gallery .photo-frame{ border:1px solid rgba(74,25,66,0.12); }
+
+  /* ============ RSVP ============ */
+  .rsvp-section{ background:var(--blush); text-align:center; }
+  .rsvp-card{
+    background:var(--cream);
+    border-radius:22px;
+    padding:38px 26px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(199,154,63,0.3);
+  }
+  .field{ text-align:left; margin-bottom:18px; }
+  .field label{ display:block; font-family:'Montserrat',sans-serif; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--plum-soft); margin-bottom:7px; }
+  .field input{
+    width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--gold-light);
+    font-family:'Cormorant Garamond',serif; font-size:1.05rem; background:#fff; color:var(--plum);
+  }
+  .field input:focus{ outline:2px solid var(--rose); outline-offset:1px; }
+
+  .choice-group{ display:flex; gap:12px; margin-bottom:18px; }
+  .choice-btn{
+    flex:1; padding:14px 10px; border-radius:12px; border:1.5px solid var(--gold-light);
+    background:#fff; font-family:'Montserrat',sans-serif; font-weight:600; font-size:0.85rem;
+    color:var(--plum-soft); cursor:pointer; transition:all 0.2s ease;
+  }
+  .choice-btn[aria-pressed="true"]{
+    background:var(--rose-deep); border-color:var(--rose-deep); color:#fff; box-shadow:0 6px 16px rgba(182,72,108,0.35);
+  }
+
+  .stepper{ display:flex; align-items:center; gap:14px; justify-content:center; }
+  .stepper button{
+    width:38px; height:38px; border-radius:50%; border:1.5px solid var(--gold-light); background:#fff;
+    font-size:1.2rem; color:var(--rose-deep); cursor:pointer;
+  }
+  .stepper span{ font-family:'Cormorant Garamond',serif; font-size:1.3rem; min-width:24px; }
+
+  .send-btn{
+    margin-top:10px; width:100%; padding:16px; border-radius:14px; border:none; cursor:pointer;
+    background:linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+    color:#fff; font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.95rem; letter-spacing:0.04em;
+    box-shadow:0 10px 22px rgba(182,72,108,0.4);
+    transition:transform 0.15s ease;
+  }
+  .send-btn:active{ transform:scale(0.97); }
+  .send-btn:disabled{ opacity:0.5; cursor:not-allowed; }
+
+  .hint{ margin-top:14px; font-size:0.85rem; color:var(--plum-soft); font-style:italic; }
+
+  /* ============ FOOTER ============ */
+  footer{ text-align:center; padding:50px 20px 70px; background:var(--cream); }
+  footer .script{ font-size:2rem; color:var(--rose-deep); }
+  footer p{ margin-top:8px; color:var(--plum-soft); font-size:0.95rem; }
+
+  /* ============ MUSIC BUTTON ============ */
+  .music-btn{
+    position:fixed; bottom:22px; right:22px; width:56px; height:56px; border-radius:50%;
+    background:var(--cream); border:1.5px solid var(--gold); box-shadow:var(--shadow);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:50;
+    color:var(--rose-deep);
+  }
+  .music-btn.playing{ animation:pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(221,111,150,0.35);} 50%{ box-shadow:0 0 0 10px rgba(221,111,150,0);} }
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="inicio">
+  <div id="petals"></div>
+  <p class="hero-eyebrow">Mis quince años</p>
+  <h1 class="script">Natasha</h1>
+  <p class="xv">L. Quimi S.</p>
+  <div class="date-pill">01 · 08 · 2026 — 17:00</div>
+  <div class="scroll-cue">⌄</div>
+</section>
+
+<!-- ===================== QUOTE ===================== -->
+<section class="quote-section">
+  <div class="container reveal">
+    <p>«Hay momentos inolvidables que se guardan en el corazón para siempre. Por esta razón, quisiera compartir este momento tan especial con ustedes.»</p>
+  </div>
+</section>
+
+<!-- ===================== INVITACIÓN ===================== -->
+<section class="invite-section">
+  <div class="container reveal">
+    <p class="label" style="color:var(--gold); margin-bottom:18px;">Junto a mis padres</p>
+    <p class="parents">William E. Quimi Z. <span class="amp script">&amp;</span> Marjorie M. Suárez</p>
+
+    <div class="divider">
+      <div class="line"></div>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-10-9.3C0.3 7.8 2.6 4 6.3 4c2.4 0 4 1.4 5.7 3.6C13.7 5.4 15.3 4 17.7 4c3.7 0 6 3.8 4.3 7.7C19.5 16.4 12 21 12 21z" fill="#c79a3f"/></svg>
+      <div class="line"></div>
+    </div>
+
+    <p class="formal">Tenemos el honor de invitar a usted y a su apreciable familia a los XV años de</p>
+    <p class="honoree script">Natasha L. Quimi S.</p>
+  </div>
+</section>
+
+<!-- ===================== DETALLES ===================== -->
+<section class="details-section" id="detalles">
+  <div class="container">
+    <div class="reveal countdown" id="countdown">
+      <div><span class="num" id="cd-dias">00</span><span class="unit">Días</span></div>
+      <div><span class="num" id="cd-horas">00</span><span class="unit">Horas</span></div>
+      <div><span class="num" id="cd-min">00</span><span class="unit">Min</span></div>
+      <div><span class="num" id="cd-seg">00</span><span class="unit">Seg</span></div>
+    </div>
+
+    <div class="cards reveal">
+      <div class="card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+        <div>
+          <h3>Fecha</h3>
+          <p>Sábado 01 de agosto de 2026</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <div>
+          <h3>Hora</h3>
+          <p>17:00 — Recepción<br>18:00 — Presentación de la quinceañera</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <div>
+          <h3>Lugar</h3>
+          <p>Toca el botón para ver la ubicación exacta en el mapa.</p>
+          <a class="btn-link" href="https://maps.app.goo.gl/k8LjNzqu1CP3npTC9?g_st=ac" target="_blank" rel="noopener">Ver ubicación →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===================== RSVP ===================== -->
+<section class="rsvp-section" id="rsvp">
+  <div class="container reveal">
+    <p class="label" style="color:var(--gold);">Confirmación</p>
+    <p class="script" style="font-size:2.1rem; color:var(--plum); margin:6px 0 10px;">Confirma tu asistencia</p>
+    <p style="color:var(--plum-soft); margin-bottom:30px;">Toca tu respuesta y envíala por WhatsApp, ¡significa mucho para nosotros!</p>
+
+    <div class="rsvp-card">
+      <div class="field">
+        <label for="nombre">Tu nombre</label>
+        <input type="text" id="nombre" placeholder="Escribe tu nombre completo">
+      </div>
+
+      <div class="field" style="margin-bottom:10px;">
+        <label>¿Asistirás?</label>
+        <div class="choice-group">
+          <button type="button" class="choice-btn" id="btn-si" aria-pressed="false">🎉 Sí, asistiré</button>
+          <button type="button" class="choice-btn" id="btn-no" aria-pressed="false">No podré asistir</button>
+        </div>
+      </div>
+
+      <div class="field" id="guests-field" style="display:none; text-align:center;">
+        <label style="text-align:center;">Número de personas</label>
+        <div class="stepper">
+          <button type="button" id="menos">−</button>
+          <span id="cant-personas">1</span>
+          <button type="button" id="mas">+</button>
+        </div>
+      </div>
+
+      <button class="send-btn" id="enviar" disabled>Enviar confirmación por WhatsApp</button>
+      <p class="hint">Se abrirá WhatsApp con tu mensaje ya escrito: solo debes presionar enviar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <p class="script">Natasha</p>
+  <p>Con todo el cariño de Natasha y familia · William E. Quimi Z. &amp; Marjorie M. Suárez</p>
+</footer>
+
+<!-- Botón de música -->
+<button class="music-btn" id="musicBtn" aria-label="Riprodurre musica">
+  <svg id="musicIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+</button>
+<audio id="bgMusic" loop preload="none">
+  <source src="music/Tercer Cielo - No Crezcas Mas (Audio Oficial).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // ============================================================
+  // 🔧 CAMBIA ESTE NÚMERO por el WhatsApp que recibirá las
+  // confirmaciones. Formato: código de país + número, sin + ni espacios.
+  // Ejemplo Ecuador: "593987654321"
+  const WHATSAPP_NUMBER = "593000000000";
+  // ============================================================
+
+  // ---------- pétalos cayendo ----------
+  const petalContainer = document.getElementById('petals');
+  for(let i=0;i<14;i++){
+    const p = document.createElement('div');
+    p.className='petal';
+    p.style.left = Math.random()*100 + '%';
+    p.style.animationDuration = (8 + Math.random()*8) + 's';
+    p.style.animationDelay = (Math.random()*10) + 's';
+    p.style.opacity = 0.3 + Math.random()*0.4;
+    petalContainer.appendChild(p);
+  }
+
+  // ---------- revelado al hacer scroll ----------
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('is-visible'); } });
+  }, {threshold:0.15});
+  reveals.forEach(el=>io.observe(el));
+
+  // ---------- cuenta regresiva ----------
+  const target = new Date(2026,7,1,17,0,0).getTime(); // 01 agosto 2026, 17:00 hora local del invitado
+  function tickCountdown(){
+    const now = Date.now();
+    const diff = Math.max(0, target - now);
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor((diff%86400000)/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+    document.getElementById('cd-dias').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-horas').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-min').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-seg').textContent = String(s).padStart(2,'0');
+  }
+  tickCountdown();
+  setInterval(tickCountdown, 1000);
+
+  // ---------- música ----------
+  const musicBtn = document.getElementById('musicBtn');
+  const bgMusic = document.getElementById('bgMusic');
+  const musicIcon = document.getElementById('musicIcon');
+  const playIcon = '<path d="M8 5v14l11-7z"/>';
+  const pauseIcon = '<path d="M6 5h4v14H6z"/><path d="M14 5h4v14h-4z"/>';
+  let playing = false;
+  musicBtn.addEventListener('click', ()=>{
+    if(!playing){
+      bgMusic.play().catch(()=>{});
+      musicBtn.classList.add('playing');
+      musicBtn.setAttribute('aria-label','Metti in pausa la musica');
+      musicIcon.innerHTML = pauseIcon;
+    } else {
+      bgMusic.pause();
+      musicBtn.classList.remove('playing');
+      musicBtn.setAttribute('aria-label','Riprodurre musica');
+      musicIcon.innerHTML = playIcon;
+    }
+    playing = !playing;
+  });
+
+  // ---------- RSVP ----------
+  const btnSi = document.getElementById('btn-si');
+  const btnNo = document.getElementById('btn-no');
+  const guestsField = document.getElementById('guests-field');
+  const cantPersonas = document.getElementById('cant-personas');
+  const enviarBtn = document.getElementById('enviar');
+  const nombreInput = document.getElementById('nombre');
+  let asistencia = null;
+  let personas = 1;
+
+  function actualizarEstadoBoton(){
+    enviarBtn.disabled = !(asistencia && nombreInput.value.trim().length>0);
+  }
+
+  btnSi.addEventListener('click', ()=>{
+    asistencia='si';
+    btnSi.setAttribute('aria-pressed','true');
+    btnNo.setAttribute('aria-pressed','false');
+    guestsField.style.display='block';
+    actualizarEstadoBoton();
+  });
+  btnNo.addEventListener('click', ()=>{
+    asistencia='no';
+    btnNo.setAttribute('aria-pressed','true');
+    btnSi.setAttribute('aria-pressed','false');
+    guestsField.style.display='none';
+    actualizarEstadoBoton();
+  });
+  document.getElementById('mas').addEventListener('click', ()=>{
+    if(personas<10){ personas++; cantPersonas.textContent=personas; }
+  });
+  document.getElementById('menos').addEventListener('click', ()=>{
+    if(personas>1){ personas--; cantPersonas.textContent=personas; }
+  });
+  nombreInput.addEventListener('input', actualizarEstadoBoton);
+
+  enviarBtn.addEventListener('click', ()=>{
+    const nombre = nombreInput.value.trim();
+    let mensaje;
+    if(asistencia==='si'){
+      mensaje = `¡Hola! Soy ${nombre}. Confirmo que SÍ asistiré a los XV años de Natasha 🎉 (${personas} persona${personas>1?'s':''}).`;
+    } else {
+      mensaje = `Hola, soy ${nombre}. Lamentablemente no podré asistir a los XV años de Natasha. ¡Muchas felicidades para ella! 💕`;
+    }
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, '_blank');
+  });
+
+  // ---------- foto upload preview ----------
+  const uploadForm = document.getElementById('photoUploadForm');
+  const uploadPhotosBtn = document.getElementById('uploadPhotosBtn');
+  const photoUploadInput = document.getElementById('photoUploadInput');
+  const submitUploadBtn = document.getElementById('submitUploadBtn');
+  const uploadStatus = document.getElementById('uploadStatus');
+  const previewGrid = document.getElementById('previewGrid');
+
+  if(uploadForm && uploadPhotosBtn && photoUploadInput && previewGrid && submitUploadBtn && uploadStatus){
+    uploadPhotosBtn.addEventListener('click', ()=> photoUploadInput.click());
+
+    photoUploadInput.addEventListener('change', (event) => {
+      const files = Array.from(event.target.files || []);
+      previewGrid.innerHTML = '';
+      submitUploadBtn.disabled = files.length === 0;
+      uploadStatus.textContent = files.length
+        ? `Hai selezionato ${files.length} immagini. Premi "Carica le foto sul server".`
+        : 'Seleziona almeno un’immagine per attivare il caricamento.';
+
+      files.forEach(file => {
+        if(!file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const card = document.createElement('div');
+          card.className = 'photo-frame preview-card';
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.alt = file.name;
+          card.appendChild(img);
+          previewGrid.appendChild(card);
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    uploadForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const files = Array.from(photoUploadInput.files || []);
+      if(files.length === 0){
+        uploadStatus.textContent = 'Seleziona almeno un’immagine prima di caricare.';
+        return;
+      }
+
+      submitUploadBtn.disabled = true;
+      uploadStatus.textContent = 'Caricamento in corso...';
+
+      const formData = new FormData();
+      files.forEach(file => formData.append('photos', file));
+
+      try {
+        const response = await fetch(uploadForm.action, { method: 'POST', body: formData });
+        const result = await response.json();
+        if(!response.ok){ throw new Error(result.error || 'Upload fallito'); }
+
+        uploadStatus.textContent = result.message || 'Upload avvenuto con successo.';
+        photoUploadInput.value = '';
+        submitUploadBtn.disabled = true;
+        await loadUploadedImages();
+      } catch (error) {
+        uploadStatus.textContent = `Errore: ${error.message}`;
+      } finally {
+        submitUploadBtn.disabled = photoUploadInput.files.length === 0;
+      }
+    });
+  }
+
+  async function loadUploadedImages(){
+    const gallery = document.getElementById('uploadedGallery');
+    if(!gallery) return;
+    try {
+      const response = await fetch('/uploads/list');
+      if(!response.ok) throw new Error('Impossibile leggere le foto dal server.');
+      const names = await response.json();
+      gallery.innerHTML = '';
+      names.forEach(name => {
+        const frame = document.createElement('div');
+        frame.className = 'photo-frame';
+        const img = document.createElement('img');
+        img.src = `/uploads/${encodeURIComponent(name)}`;
+        img.alt = name;
+        img.onerror = () => img.style.opacity = '0.3';
+        frame.appendChild(img);
+        gallery.appendChild(frame);
+      });
+      if(names.length === 0){
+        gallery.innerHTML = '<p style="grid-column:1/-1; color:var(--plum-soft);">Nessuna foto caricata ancora. Usa il modulo qui sopra per aggiungerle.</p>';
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  loadUploadedImages();
+</script>
+<!-- YouTube autoplay senza audio -->
+<iframe 
+  id="ytplayer"
+  width="0" 
+  height="0" 
+  src="https://www.youtube.com/embed/-MhMerrJTcA?autoplay=1&mute=1&loop=1&playlist=-MhMerrJTcA"
+  frameborder="0"
+  allow="autoplay"
+
+
+></iframe>
+</body>
+</html>
